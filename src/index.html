@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disk Scheduling Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Disk Scheduling Simulator</h1>
+      <p>Simulate FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK</p>
+    </header>
+
+    <section class="controls">
+      <div class="control-row">
+        <label>Number of requests
+          <input id="requestCount" type="number" min="1" value="8" />
+        </label>
+        <label>Request sequence
+          <input id="requestSequence" type="text" placeholder="e.g. 82,170,43,140,24,16,190" value="82,170,43,140,24,16,190,120" />
+        </label>
+      </div>
+      <div class="control-row">
+        <label>Initial head position
+          <input id="initialHead" type="number" min="0" value="50" />
+        </label>
+        <label>Direction
+          <select id="direction">
+            <option value="left">Left</option>
+            <option value="right" selected>Right</option>
+          </select>
+        </label>
+        <label>Disk size
+          <input id="diskSize" type="number" min="10" value="200" />
+        </label>
+      </div>
+    </section>
+
+    <section class="buttons">
+      <button data-algo="FCFS">FCFS</button>
+      <button data-algo="SSTF">SSTF</button>
+      <button data-algo="SCAN">SCAN</button>
+      <button data-algo="C-SCAN">C-SCAN</button>
+      <button data-algo="LOOK">LOOK</button>
+      <button data-algo="C-LOOK">C-LOOK</button>
+      <button id="runAll">Run All</button>
+    </section>
+
+    <section class="visualization">
+      <div class="track-wrapper">
+        <div class="track" id="track"></div>
+        <div class="head" id="head"></div>
+      </div>
+      <div class="track-labels">
+        <span>0</span>
+        <span id="maxLabel">200</span>
+      </div>
+    </section>
+
+    <section class="results" id="results"></section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
